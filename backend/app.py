@@ -1,4 +1,7 @@
 import os, json, time
+import asyncio
+from contextlib import suppress
+from backend.live import LiveFeed
 from pathlib import Path
 from datetime import date
 from contextlib import asynccontextmanager
@@ -23,13 +26,30 @@ async def lifespan(app):
             max_size=3,
             kwargs={"row_factory": dict_row},
         )
-    yield
-    if pool:
-        pool.close()
+    app.state.live = LiveFeed()
+    publisher = asyncio.create_task(app.state.live.run())
+    try:
+        yield
+    finally:
+        publisher.cancel()
+        with suppress(asyncio.CancelledError):
+            await publisher
+        if pool:
+            pool.close()
 
 
 app = FastAPI(title="ArogyaStream 360", lifespan=lifespan)
 durations = [0, 0.0]
+
+
+@app.get("/api/v1/live/events")
+async def live_events(hospital: str | None = None):
+    return app.state.live.stream(hospital)
+
+
+@app.get("/api/v1/live/snapshot")
+async def live_snapshot():
+    return app.state.live.sim.snapshot()
 
 
 @app.middleware("http")
@@ -43,6 +63,8 @@ async def observe(request, call_next):
 
 def local(name):
     file = root / (name + ".ndjson")
+    if name in ("stream/metrics", "benchmarks") and not file.exists() and root == Path("data/network"):
+        file = root.parent / (name + ".ndjson")
     if not file.exists():
         raise HTTPException(503, "Dataset unavailable")
     return [json.loads(x) for x in file.read_text().splitlines() if x]

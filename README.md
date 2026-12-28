@@ -3,7 +3,24 @@
 
 An independent healthcare data engineering portfolio using synthetic records. No hospital affiliation, clinical use or compliance certification. The implementation targets a laptop and runs the heavier services separately.
 
-![Live dashboard during the small-profile test](reports/dashboard.png)
+![Live events across the simulated hospital network](reports/live.png)
+
+## Live events and the 20-hospital profile
+
+Open **Live events** to see admissions, discharges, lab results and ICU readings from 20 fictional hospitals. FastAPI pushes four simulated events per second using Server-Sent Events. The feed is shared by connected browsers. Pause freezes the display, and Resume jumps to the latest activity. The in-memory simulation resets when the server restarts. It is independent of Kafka and the historical Delta snapshots.
+
+The local Windows launcher uses the network profile. For a fresh checkout, complete the environment and frontend setup below, then run the following in WSL from the repository root.
+
+```bash
+source .venv/bin/activate
+export SPARK_LOCAL_IP=127.0.0.1 LAKE=data/network
+python generate.py --profile network
+python pipeline.py
+python checks.py
+python -m uvicorn backend.app:app --host 127.0.0.1 --port 8000
+```
+
+Use a separate shell with LAKE unset for the original two-hospital tests. The Streaming and Benchmarks pages show previously recorded trials when available. To test the network dashboard with Chrome installed, run `TEST_URL=http://127.0.0.1:8000 node live-test.mjs` in frontend.
 
 ## Start on the original Windows machine
 

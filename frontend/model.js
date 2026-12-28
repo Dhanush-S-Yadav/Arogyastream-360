@@ -1,3 +1,4 @@
+import directory from './sites.json'
 export const num=n=>n==null?'—':n.toLocaleString('en-IN',{maximumFractionDigits:2})
 export const money=n=>n==null?'—':'₹'+num(n)
 export const mean=(total,count)=>count?total/count:null
@@ -24,15 +25,7 @@ export function group(rows,key){
   }
   return [...map].sort(([a],[b])=>String(a).localeCompare(String(b),'en',{numeric:true}))
 }
-// Match the five-city rotation in generate.py. The fictional display names
-// distinguish sites for the demo; no real institution is represented.
-export function site(id){
-  const n=Number(id.split('-')[1])
-  if(!Number.isInteger(n))return {name:id,city:'Unmapped site'}
-  const city=['Bengaluru','Hyderabad','Pune','Mumbai','Chennai'][n%5]
-  const alias=['Nila Grove','Tara Heights','Pavana Park','Sagar Crest','Kaveri Bay'][n%5]
-  return {name:alias+' Hospital'+(n>=5?' · '+(1+Math.floor(n/5)):''),city:city+' '+(n+1)}
-}
+export function site(id){return directory.find(s=>s.id===id)??{name:id,city:'Unmapped site'}}
 export function unit(id,count){
   const n=Number(id.split('-')[1])
   return 'Unit '+String.fromCharCode(65+Math.floor(n/count))

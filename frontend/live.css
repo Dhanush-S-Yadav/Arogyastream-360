@@ -1,0 +1,25 @@
+.connected{background:#daf6ea;color:#066450}
+.liveTitle .link{background:white;border:1px solid #ccdde4;border-radius:8px;padding:8px 14px}
+.live .filters p{padding:9px 0;margin-left:auto;font-variant-numeric:tabular-nums}
+.liveCards{grid-template-columns:repeat(4,1fr);gap:14px}
+.liveCards article{padding:15px 19px}
+.liveCards h2{font-size:28px;margin:5px 0}
+.liveCards h2 span{font-size:17px;color:#6b7b88;font-weight:500}
+.liveGrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(310px,1fr);gap:16px}
+.streamList,.siteList{margin-top:15px;overflow:auto;height:450px;scrollbar-width:thin;scrollbar-color:#bed0d7 transparent}
+.eventRow{display:grid;grid-template-columns:78px 1fr 145px;gap:8px;padding:12px 0;align-items:center;border-top:1px solid #e5edf2;animation:newRow .7s ease-out}
+.eventRow small{font-size:12px;margin-top:3px}
+.eventRow time{color:#36546c}
+.pill{display:inline-block;border-radius:6px;padding:2px 8px;font-size:12px;background:#e0eeff;color:#285f96}
+.pill.Admission{background:#d8f4e9;color:#06624e}
+.pill.Discharge{background:#fff0d6;color:#93510f}
+.pill.Lab{background:#eee8ff;color:#66469b}
+.liveSite{width:100%;padding:10px 9px;text-align:left;border-top:1px solid #e5edf2}
+.liveSite strong{color:#086e68;white-space:nowrap}
+.liveSite:hover{background:#effaf7}
+.liveSite .bar{height:6px;margin:6px 0}
+.capacityPanel{max-height:405px;overflow:auto}
+@keyframes newRow{from{background:#d9f7ed}to{background:transparent}}
+@media(prefers-reduced-motion:reduce){.eventRow{animation:none}}
+@media(max-width:1140px){.liveGrid{display:block}.liveCards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.liveCards{display:grid;gap:8px;margin-top:14px}.liveCards article{padding:10px;margin:0}.liveCards h2{font-size:23px}.liveCards small,.eventRow small{font-size:11px}.live .filters p{margin:0;padding:0}.eventRow{grid-template-columns:55px 1fr 100px;font-size:12px}.eventRow .pill{padding:2px 5px;font-size:11px}.liveGrid article{padding:14px}.streamList{height:325px}}

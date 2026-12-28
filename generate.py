@@ -1,10 +1,11 @@
-import csv, json, random, argparse
+import csv, json, random, argparse, os
 from pathlib import Path
 from datetime import datetime, timedelta
 from faker import Faker
 
 KINDS = "hospital doctor patient appointment admission ehr lab pharmacy billing bed_event icu".split()
 SIZES = dict(
+    network=[20, 200, 800, 1200, 800, 2000, 2000, 1200, 800, 400, 20000],
     small=[2, 8, 40, 120, 80, 200, 200, 120, 80, 40, 2000],
     medium=[5, 100, 1000, 3000, 2000, 5000, 5000, 3000, 2000, 1000, 50000],
     large=[
@@ -43,12 +44,17 @@ def generate(profile="small", seed=42, dirty=True, root="data/raw"):
         transfer=a // 10,
     )
     start = datetime(2025, 1, 1)
+    network = profile == "network"
+    if network:
+        directory = json.loads((Path(__file__).parent/"frontend/sites.json").read_text())
 
     def record(k, i):
         j = i % a
         site = i % h
         b = j % (h * 50)
         t = start + timedelta(days=j // (h * 50), minutes=j // h % 50)
+        if network:
+            t = start + timedelta(minutes=60 + (j//h)*(3 + (site*5)%8) + site*3)
         offset = dict(
             appointment=-60,
             discharge=720,
@@ -61,6 +67,10 @@ def generate(profile="small", seed=42, dirty=True, root="data/raw"):
             ehr=30,
             bed_event=0,
         )
+        if network:
+            stay = 240 + (site*37 + j//h*13)%300
+            offset.update(discharge=stay, billing=stay+10, claim=stay+20,
+                          transfer=180, pharmacy=150, lab=30+site*4+i//a*30)
         when = (
             t + timedelta(minutes=offset.get(k, 0))
             if k in offset or k == "admission"
@@ -80,6 +90,8 @@ def generate(profile="small", seed=42, dirty=True, root="data/raw"):
             label = ["Bengaluru", "Hyderabad", "Pune", "Mumbai", "Chennai"][
                 i % 5
             ] + f" {i + 1}"
+            if network:
+                label = directory[i]["name"]
         return dict(
             zip(
                 FIELDS,
@@ -159,7 +171,8 @@ if __name__ == "__main__":
     parser.add_argument("--clean", action="store_true")
     parser.add_argument("--cdc", action="store_true")
     args = parser.parse_args()
+    landing = Path(os.getenv("LAKE", "data")) / "raw"
     if args.cdc:
-        change()
+        change(landing)
     else:
-        print(generate(args.profile, args.seed, not args.clean))
+        print(generate(args.profile, args.seed, not args.clean, landing))

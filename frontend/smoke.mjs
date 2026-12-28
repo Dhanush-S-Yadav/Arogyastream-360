@@ -5,6 +5,7 @@ try{
  const page=await browser.newPage({viewport:{width:1400,height:980}})
  page.setDefaultTimeout(8000)
  await page.goto(process.env.TEST_URL||'http://127.0.0.1:18001')
+ await page.getByRole('button',{name:'Operations',exact:true}).click()
  await page.waitForSelector('tbody tr')
  const main=page.locator('main')
  assert.match(await main.innerText(),/80 of 100 beds/)
@@ -19,6 +20,7 @@ try{
  await page.getByText('Reset filters').click()
  for(const button of await page.locator('nav button').all()){
    const name=await button.innerText()
+   if(name==='Live events')continue
    await button.click()
    await page.getByRole('heading',{level:1,name,exact:true}).waitFor()
    await page.waitForSelector('tbody tr')

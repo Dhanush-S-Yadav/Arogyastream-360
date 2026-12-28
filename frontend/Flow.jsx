@@ -37,7 +37,7 @@ export default function Flow({events,select}){
   </div>
   <p>Drag the time slider to see how many beds each hospital had free. Each admission adds one occupied bed and each discharge releases one.</p>
  </article>
- <article>
+ <article className="capacityPanel">
  <h3>Capacity at {time(now)} IST</h3>
  <p>Teal shows occupied beds. The rest were free.</p>
  {[...beds].sort().map(([id,n])=>{

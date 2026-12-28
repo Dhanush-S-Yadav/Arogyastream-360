@@ -25,3 +25,6 @@ The first streaming fixture placed events in the future, preventing new arrivals
 Only the checks above are claimed. See [open verification](KNOWN_ISSUES.md) for scope and instructions.
 The isolated source_test.py run passed missing-source detection, three input formats, restored ingestion and suppression of an identical renamed CSV.
 The first group consumer returned zero within its three-second timeout. Explicit partition assignment, end-offset checks and payload reads verified 14 curated records, two dead letters and one replayed admission on a fresh broker.
+
+## Live network extension
+The network profile published 33,170 rows from 33,184 inputs, with 14 rejected. See reports/network.ndjson. Nine Pytest checks passed, including simulated capacity and event-count invariants. Chrome verified increasing counters on the network and at hospital 20, pause and resume, 20 historical site rows, mobile width and navigation. The dashboard simulation runs independently of the Kafka tests.
