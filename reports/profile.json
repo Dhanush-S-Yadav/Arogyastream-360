@@ -1,0 +1,192 @@
+{
+  "admission": {
+    "records": 80,
+    "sites": [
+      "hospital-0",
+      "hospital-1"
+    ],
+    "days": [
+      "2025-01-01"
+    ]
+  },
+  "bed": {
+    "records": 100,
+    "sites": [
+      "hospital-0",
+      "hospital-1"
+    ],
+    "days": [
+      "2024-12-22"
+    ]
+  },
+  "capacity": {
+    "records": 2,
+    "sites": [
+      "hospital-0",
+      "hospital-1"
+    ],
+    "days": [
+      "2024-12-22"
+    ]
+  },
+  "department": {
+    "records": 4,
+    "sites": [
+      "hospital-0",
+      "hospital-1"
+    ],
+    "days": [
+      "2024-12-22"
+    ]
+  },
+  "device": {
+    "records": 100,
+    "sites": [
+      "hospital-0",
+      "hospital-1"
+    ],
+    "days": [
+      "2024-12-22"
+    ]
+  },
+  "discharge": {
+    "records": 80,
+    "sites": [
+      "hospital-0",
+      "hospital-1"
+    ],
+    "days": [
+      "2025-01-01"
+    ]
+  },
+  "ehr": {
+    "records": 200,
+    "sites": [
+      "hospital-0",
+      "hospital-1"
+    ],
+    "days": [
+      "2025-01-01"
+    ]
+  },
+  "hospital": {
+    "records": 2,
+    "sites": [
+      "hospital-0",
+      "hospital-1"
+    ],
+    "days": [
+      "2024-12-22"
+    ]
+  },
+  "icu": {
+    "records": 2000,
+    "sites": [
+      "hospital-0",
+      "hospital-1"
+    ],
+    "days": [
+      "2025-01-01"
+    ]
+  },
+  "lab": {
+    "records": 200,
+    "sites": [
+      "hospital-0",
+      "hospital-1"
+    ],
+    "days": [
+      "2025-01-01"
+    ]
+  },
+  "medication": {
+    "records": 10,
+    "sites": [
+      "hospital-0",
+      "hospital-1"
+    ],
+    "days": [
+      "2024-12-22"
+    ]
+  },
+  "transfer": {
+    "records": 8,
+    "sites": [
+      "hospital-0",
+      "hospital-1"
+    ],
+    "days": [
+      "2025-01-01"
+    ]
+  },
+  "patient": {
+    "records": 40,
+    "sites": [
+      "hospital-0",
+      "hospital-1"
+    ],
+    "days": [
+      "2024-12-22"
+    ]
+  },
+  "appointment": {
+    "records": 120,
+    "sites": [
+      "hospital-0",
+      "hospital-1"
+    ],
+    "days": [
+      "2024-12-31"
+    ]
+  },
+  "bed_event": {
+    "records": 40,
+    "sites": [
+      "hospital-0",
+      "hospital-1"
+    ],
+    "days": [
+      "2025-01-01"
+    ]
+  },
+  "billing": {
+    "records": 80,
+    "sites": [
+      "hospital-0",
+      "hospital-1"
+    ],
+    "days": [
+      "2025-01-01"
+    ]
+  },
+  "claim": {
+    "records": 80,
+    "sites": [
+      "hospital-0",
+      "hospital-1"
+    ],
+    "days": [
+      "2025-01-01"
+    ]
+  },
+  "doctor": {
+    "records": 8,
+    "sites": [
+      "hospital-0",
+      "hospital-1"
+    ],
+    "days": [
+      "2024-12-22"
+    ]
+  },
+  "pharmacy": {
+    "records": 120,
+    "sites": [
+      "hospital-0",
+      "hospital-1"
+    ],
+    "days": [
+      "2025-01-01"
+    ]
+  }
+}

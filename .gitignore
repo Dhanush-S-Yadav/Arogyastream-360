@@ -1,0 +1,15 @@
+data/
+jars/
+.env
+.venv/
+*.log
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+spark-warehouse/
+*.class
+.ruff_cache/
+.tools/
+*.key
+logs/

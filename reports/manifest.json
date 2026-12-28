@@ -1,0 +1,83 @@
+{
+  "profile": "small",
+  "seed": 42,
+  "sizes": {
+    "hospital": 2,
+    "doctor": 8,
+    "patient": 40,
+    "appointment": 120,
+    "admission": 80,
+    "ehr": 200,
+    "lab": 200,
+    "pharmacy": 120,
+    "billing": 80,
+    "bed_event": 40,
+    "icu": 2000,
+    "department": 4,
+    "bed": 100,
+    "device": 100,
+    "capacity": 2,
+    "medication": 10,
+    "claim": 80,
+    "discharge": 80,
+    "transfer": 8
+  },
+  "faults": [
+    [
+      "duplicate",
+      "icu-0"
+    ],
+    [
+      "missing",
+      "fault-1"
+    ],
+    [
+      "bad_time",
+      "fault-2"
+    ],
+    [
+      "foreign",
+      "fault-3"
+    ],
+    [
+      "hospital",
+      "fault-4"
+    ],
+    [
+      "type",
+      "fault-5"
+    ],
+    [
+      "range",
+      "fault-6"
+    ],
+    [
+      "schema",
+      "fault-7"
+    ],
+    [
+      "sequence",
+      "fault-8"
+    ],
+    [
+      "drift",
+      "fault-9"
+    ],
+    [
+      "replay",
+      "icu-0"
+    ],
+    [
+      "device",
+      "fault-11"
+    ],
+    [
+      "date",
+      "fault-12"
+    ],
+    [
+      "corrupt",
+      null
+    ]
+  ]
+}

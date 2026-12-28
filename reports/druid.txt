@@ -1,0 +1,2 @@
+index_icu_fkchdhba_2026-12-28T06:33:04.798Z
+PASS Druid [{'hospital': 'hospital-0', 'records': 1000, 'mean': 80.181}, {'hospital': 'hospital-1', 'records': 1000, 'mean': 79.794}] median ms 36.26827000005051

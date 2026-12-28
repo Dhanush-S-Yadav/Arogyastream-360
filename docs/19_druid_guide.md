@@ -1,0 +1,3 @@
+# druid guide
+
+Run python druid_load.py export before starting Druid. Use its isolated nano quickstart and run python druid_load.py submit against the local router. The inline JSON task is capped at 5,000 events. It replaces the matching daily interval. The test polls status and reconciles SQL counts before reporting latency. The optional Kafka supervisor uses icu_live and requires broker DNS and Kafka indexing support. Druid stores immutable time segments and serves analytical scans. PostgreSQL owns constraints and relational lookups. Avoid summing a replayed Kafka feed without a deduplication contract.

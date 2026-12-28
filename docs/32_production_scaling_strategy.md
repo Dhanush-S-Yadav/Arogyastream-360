@@ -1,0 +1,3 @@
+# production scaling strategy
+
+Store Delta on encrypted versioned object storage. Use managed or distributed Spark with autoscaling and workload isolation. Add schema registry contracts, catalog ownership and least-privilege access. Replicate Kafka across failure zones. Scale Druid historical and ingestion services separately. Run redundant Airflow schedulers with an external metadata database. Use infrastructure as code and Kubernetes resource quotas where appropriate. Measure peak bytes, skew, lag and restore time. Define freshness SLOs with stakeholders and test encrypted backup restoration periodically.

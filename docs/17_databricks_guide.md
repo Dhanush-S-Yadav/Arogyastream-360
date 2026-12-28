@@ -1,0 +1,3 @@
+# databricks guide
+
+Import the numbered .py sources as notebooks in a dedicated workspace folder and run 01 through 14 in order. Use a writable catalog. Notebook 02 generates 100 rows by default. To substitute data, upload data/raw/icu.ndjson into a Unity Catalog Volume and set source to its /Volumes path. Expect two grouped hospitals, one expired history example and a changed sum after MERGE. Notebook 12 needs a writable checkpoint volume. On fresh runs use an unused demo schema and checkpoint. Free Edition offers serverless compute with quotas and restricted networking. See https://docs.databricks.com/aws/en/getting-started/free-edition-limitations . No local Kafka connection is assumed.

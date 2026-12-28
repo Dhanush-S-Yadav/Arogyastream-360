@@ -1,0 +1,43 @@
+{
+  "type": "index",
+  "spec": {
+    "dataSchema": {
+      "dataSource": "icu",
+      "timestampSpec": {
+        "column": "ts",
+        "format": "iso"
+      },
+      "dimensionsSpec": {
+        "dimensions": [
+          "hospital",
+          "department",
+          {
+            "name": "value",
+            "type": "double"
+          }
+        ]
+      },
+      "granularitySpec": {
+        "type": "uniform",
+        "segmentGranularity": "DAY",
+        "queryGranularity": "NONE",
+        "rollup": false
+      }
+    },
+    "ioConfig": {
+      "type": "index",
+      "inputSource": {
+        "type": "inline",
+        "data": ""
+      },
+      "inputFormat": {
+        "type": "json"
+      },
+      "appendToExisting": false
+    },
+    "tuningConfig": {
+      "type": "index",
+      "maxRowsInMemory": 10000
+    }
+  }
+}

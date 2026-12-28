@@ -1,0 +1,13 @@
+PASS Operations
+PASS Admissions
+PASS Discharges
+PASS Bed occupancy
+PASS ICU events
+PASS Laboratory
+PASS Pharmacy
+PASS Billing
+PASS Pipeline runs
+PASS Data quality
+PASS Streaming
+PASS Benchmarks
+PASS Lineage

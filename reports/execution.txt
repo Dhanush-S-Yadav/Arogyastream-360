@@ -1,0 +1,18 @@
+PASS partition, update, delete, evolution, compaction, time travel
+restart count 14
+PASS stream checkpoint, windows and routing
+PASS replay, CDC, MERGE, SCD2, time travel, quarantine, gate and recovery
+[2026-12-28T06:35:19.540+0000] {dagrun.py:905} INFO - DagRun Finished: dag_id=arogya_batch, execution_date=2025-01-01 00:00:00+00:00, run_id=manual__2025-01-01T00:00:00+00:00, run_start_date=2025-01-01 00:00:00+00:00, run_end_date=2026-12-28 06:35:19.540472+00:00, run_duration=62750119.540472, state=success, external_trigger=False, run_type=manual, data_interval_start=2024-12-31 00:00:00+00:00, data_interval_end=2025-01-01 00:00:00+00:00, dag_hash=None
+[2026-12-28T06:26:29.067+0000] {dagrun.py:905} INFO - DagRun Finished: dag_id=arogya_quality, execution_date=2025-01-01 00:00:00+00:00, run_id=manual__2025-01-01T00:00:00+00:00, run_start_date=2025-01-01 00:00:00+00:00, run_end_date=2026-12-28 06:26:29.067349+00:00, run_duration=62749589.067349, state=success, external_trigger=False, run_type=manual, data_interval_start=2025-01-01 00:00:00+00:00, data_interval_end=2025-01-01 00:00:00+00:00, dag_hash=None
+PASS ['arogya_backfill', 'arogya_batch', 'arogya_bronze_to_silver', 'arogya_druid', 'arogya_health', 'arogya_maintenance', 'arogya_mart', 'arogya_quality', 'arogya_recovery', 'arogya_silver_to_gold']
+PASS ExpectColumnValuesToNotBeNull
+PASS ExpectColumnValuesToBeBetween
+PASS ExpectCompoundColumnsToBeUnique
+PASS API, Prometheus sample 0.9957433870477349 Grafana ArogyaStream · Operations
+7 passed, 1 warning in 0.87s
+PASS missing source failure
+PASS CSV, multiline JSON, NDJSON, renamed duplicate and recovery
+PASS healthcare.curated.operations 14
+PASS healthcare.deadletter 2
+PASS healthcare.patient.admissions 1
+PASS stream checkpoint, windows and routing

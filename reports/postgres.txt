@@ -1,0 +1,13 @@
+waiting for server to start.... done
+server started
+26/12/28 06:34:37 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+waiting for server to shut down.... done
+server stopped
+('PostgreSQL 16.2 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 10.2.1 20210130 (Red Hat 10.2.1-11), 64-bit',) (2720,)
+index False mean ms 0.40704506000110996
+index True mean ms 0.19059098000070662
+PASS mart reconciliation
+[('hospital-0', 1000, 80.181), ('hospital-1', 1000, 79.794)] median ms 1.234219000025405
+PASS JDBC incremental and FastAPI PostgreSQL

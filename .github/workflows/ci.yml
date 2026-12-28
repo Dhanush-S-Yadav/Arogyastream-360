@@ -1,0 +1,27 @@
+name: lakehouse
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install -r requirements.lock
+      - run: ruff check . && bash scripts/jars.sh
+      - run: npm ci && npm run build
+        working-directory: frontend
+      - run: python generate.py && python pipeline.py && python acceptance.py
+      - run: python -m pytest && python gx_check.py && python warehouse.py
+      - run: |
+          python -m venv /tmp/air
+          /tmp/air/bin/pip install apache-airflow==2.10.5 -c https://raw.githubusercontent.com/apache/airflow/constraints-2.10.5/constraints-3.11.txt
+          /tmp/air/bin/python tests/dags.py
+      - run: docker compose --profile full config -q

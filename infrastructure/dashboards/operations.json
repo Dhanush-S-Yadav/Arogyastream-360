@@ -1,0 +1,160 @@
+{
+  "title": "ArogyaStream · Operations",
+  "uid": "arogya360",
+  "schemaVersion": 40,
+  "panels": [
+    {
+      "id": 1,
+      "title": "quality",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "arogya_quality",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 7
+      }
+    },
+    {
+      "id": 2,
+      "title": "records",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "arogya_records",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 8,
+        "h": 7
+      }
+    },
+    {
+      "id": 3,
+      "title": "rejected",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "arogya_rejected",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 8,
+        "h": 7
+      }
+    },
+    {
+      "id": 4,
+      "title": "seconds",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "arogya_seconds",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 7,
+        "w": 8,
+        "h": 7
+      }
+    },
+    {
+      "id": 5,
+      "title": "runs",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "arogya_runs",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 8,
+        "y": 7,
+        "w": 8,
+        "h": 7
+      }
+    },
+    {
+      "id": 6,
+      "title": "failures",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "arogya_failures",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 16,
+        "y": 7,
+        "w": 8,
+        "h": 7
+      }
+    },
+    {
+      "id": 7,
+      "title": "api_seconds_total",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "arogya_api_seconds_total",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 8,
+        "h": 7
+      }
+    },
+    {
+      "id": 8,
+      "title": "stream_ms",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "arogya_stream_ms",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 8,
+        "y": 14,
+        "w": 8,
+        "h": 7
+      }
+    },
+    {
+      "id": 9,
+      "title": "stream_rate",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "arogya_stream_rate",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 16,
+        "y": 14,
+        "w": 8,
+        "h": 7
+      }
+    }
+  ]
+}
