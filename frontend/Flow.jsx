@@ -35,14 +35,14 @@ export default function Flow({events,select}){
    <input type="range" aria-label="Explore bed use by time" min={start} max={end} step={60000} value={now} onChange={e=>move(+e.target.value)}/>
    <div className="between ticks">{[0,.25,.5,.75,1].map(r=><span key={r}>{time(start+r*(end-start))}</span>)}</div>
   </div>
-  <p>Drag the time slider to see how many beds each hospital had free. Each admission adds one occupied bed and each discharge releases one.</p>
+  <p>Drag the time slider to see how many beds each branch had free. Each admission adds one occupied bed and each discharge releases one.</p>
  </article>
  <article className="capacityPanel">
  <h3>Capacity at {time(now)} IST</h3>
  <p>Teal shows occupied beds. The rest were free.</p>
  {[...beds].sort().map(([id,n])=>{
    const count=active.sites.get(id)??0
-   return <div className="site" key={id}><button className="link" onClick={()=>select(id)}>{site(id).name} ↗</button><small>{site(id).city}</small>
+   return <div className="site" key={id}><button className="link" onClick={()=>select(id)}>{site(id).city} branch ↗</button><small>{site(id).name}</small>
    <div className="bar"><i style={{width:100*count/n+'%'}}/></div>
    <div className="between"><span>{count} of {n} occupied</span><strong>{n-count} free</strong></div></div>
  })}

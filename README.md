@@ -5,15 +5,19 @@ An independent healthcare data engineering portfolio using synthetic records. No
 
 ![Live events across the simulated hospital network](reports/live.png)
 
-## Live events and the 20-hospital profile
+## Krishna Hospital · 20 branches and daily reports
 
-Open **Live events** to see admissions, discharges, lab results and ICU readings from 20 fictional hospitals. FastAPI pushes four simulated events per second using Server-Sent Events. The feed is shared by connected browsers. Pause freezes the display, and Resume jumps to the latest activity. The in-memory simulation resets when the server restarts. It is independent of Kafka and the historical Delta snapshots.
+Open **Live events** to see admissions, discharges, lab results and ICU readings from 20 city branches of the fictional Krishna Hospital. FastAPI pushes four simulated events per second using Server-Sent Events. The feed is shared by connected browsers. Pause freezes the display, and Resume jumps to the latest activity. The in-memory simulation resets when the server restarts. It is independent of Kafka and the historical Delta snapshots.
+
+Open [Operations](http://127.0.0.1:8000/?view=operations) and choose a branch and reporting date. January 1–31, 2025 has synthetic records for every branch. The date and branch stay selected across the historical tabs. Reset filters returns to all branches on the latest day.
+
+![Krishna Hospital daily report](reports/krishna-operations.png)
 
 The local Windows launcher uses the network profile. For a fresh checkout, complete the environment and frontend setup below, then run the following in WSL from the repository root.
 
 ```bash
 source .venv/bin/activate
-export SPARK_LOCAL_IP=127.0.0.1 LAKE=data/network
+export SPARK_LOCAL_IP=127.0.0.1 LAKE=data/krishna
 python generate.py --profile network
 python pipeline.py
 python checks.py

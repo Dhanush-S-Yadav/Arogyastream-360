@@ -4,6 +4,7 @@ from contextlib import suppress
 from backend.live import LiveFeed
 from pathlib import Path
 from datetime import date
+from functools import lru_cache
 from contextlib import asynccontextmanager
 import httpx
 from fastapi import FastAPI, HTTPException, Query
@@ -63,11 +64,49 @@ async def observe(request, call_next):
 
 def local(name):
     file = root / (name + ".ndjson")
-    if name in ("stream/metrics", "benchmarks") and not file.exists() and root == Path("data/network"):
+    if name in ("stream/metrics", "benchmarks") and not file.exists() and root in (Path("data/network"), Path("data/krishna")):
         file = root.parent / (name + ".ndjson")
     if not file.exists():
         raise HTTPException(503, "Dataset unavailable")
     return [json.loads(x) for x in file.read_text().splitlines() if x]
+
+
+@lru_cache(maxsize=2)
+def daily_index(path, modified):
+    days = {}
+    with path.open() as source:
+        for line in source:
+            row = json.loads(line)
+            day = row.get("day") or row["ts"][:10]
+            days.setdefault(day, []).append(row)
+    return days
+
+
+def indexed(name):
+    path = root / (name + ".ndjson")
+    if not path.exists():
+        raise HTTPException(503, "Daily reports are unavailable")
+    return daily_index(path, path.stat().st_mtime_ns)
+
+
+@app.get("/api/v1/operations/daily")
+def daily(day: date | None = None):
+    moves = indexed("occupancy")
+    if pool:
+        with pool.connection(timeout=3) as db:
+            days = sorted({str(r["day"]) for r in db.execute(
+                "SELECT DISTINCT day FROM arogya.mart WHERE kind='admission'"
+            )} & moves.keys())
+            chosen = day.isoformat() if day else (days[-1] if days else None)
+            rows = db.execute("SELECT * FROM arogya.mart WHERE day=%s", (chosen,)).fetchall()
+    else:
+        gold = indexed("gold")
+        days = sorted(gold.keys() & moves.keys())
+        chosen = day.isoformat() if day else (days[-1] if days else None)
+        rows = gold.get(chosen, [])
+    if chosen not in days:
+        raise HTTPException(404, "No report for that date")
+    return {"dates": days, "day": chosen, "rows": rows, "events": moves[chosen]}
 
 
 @app.get("/health")

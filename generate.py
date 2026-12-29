@@ -5,7 +5,7 @@ from faker import Faker
 
 KINDS = "hospital doctor patient appointment admission ehr lab pharmacy billing bed_event icu".split()
 SIZES = dict(
-    network=[20, 200, 800, 1200, 800, 2000, 2000, 1200, 800, 400, 20000],
+    network=[20, 200, 1000, 18600, 18600, 18600, 37200, 18600, 18600, 18600, 93000],
     small=[2, 8, 40, 120, 80, 200, 200, 120, 80, 40, 2000],
     medium=[5, 100, 1000, 3000, 2000, 5000, 5000, 3000, 2000, 1000, 50000],
     large=[
@@ -47,6 +47,13 @@ def generate(profile="small", seed=42, dirty=True, root="data/raw"):
     network = profile == "network"
     if network:
         directory = json.loads((Path(__file__).parent/"frontend/sites.json").read_text())
+        # Each branch cycles through 15–45 admissions per day over January.
+        schedules = [
+            [(day, slot) for day in range(31)
+             for slot in range(15 + (day * 7 + branch * 11) % 31)]
+            for branch in range(h)
+        ]
+        assert all(len(schedule) == a // h for schedule in schedules)
 
     def record(k, i):
         j = i % a
@@ -54,7 +61,8 @@ def generate(profile="small", seed=42, dirty=True, root="data/raw"):
         b = j % (h * 50)
         t = start + timedelta(days=j // (h * 50), minutes=j // h % 50)
         if network:
-            t = start + timedelta(minutes=60 + (j//h)*(3 + (site*5)%8) + site*3)
+            day, slot = schedules[site][j // h]
+            t = start + timedelta(days=day, minutes=60 + slot*(3 + (site*5)%8) + site*3)
         offset = dict(
             appointment=-60,
             discharge=720,
@@ -68,9 +76,9 @@ def generate(profile="small", seed=42, dirty=True, root="data/raw"):
             bed_event=0,
         )
         if network:
-            stay = 240 + (site*37 + j//h*13)%300
+            stay = 240 + (site*37 + j//h*13)%240
             offset.update(discharge=stay, billing=stay+10, claim=stay+20,
-                          transfer=180, pharmacy=150, lab=30+site*4+i//a*30)
+                          transfer=180, pharmacy=150, lab=30+site*4+i//a*30+(day*3+slot)%25)
         when = (
             t + timedelta(minutes=offset.get(k, 0))
             if k in offset or k == "admission"
@@ -91,7 +99,7 @@ def generate(profile="small", seed=42, dirty=True, root="data/raw"):
                 i % 5
             ] + f" {i + 1}"
             if network:
-                label = directory[i]["name"]
+                label = directory[i]["name"] + " — " + directory[i]["city"]
         return dict(
             zip(
                 FIELDS,

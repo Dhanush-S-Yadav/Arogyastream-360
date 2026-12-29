@@ -14,7 +14,7 @@ try{
  await slider.press('End')
  assert.match(await main.innerText(),/0 occupied · 0%/)
  await page.getByText('Show peak').click()
- await page.getByLabel('Hospital',{exact:true}).selectOption('hospital-0')
+ await page.getByLabel('Branch',{exact:true}).selectOption('hospital-0')
  assert.match(await main.innerText(),/40 of 50 beds/)
  assert.doesNotMatch(await page.locator('tbody').first().innerText(),/Hyderabad/)
  await page.getByText('Reset filters').click()

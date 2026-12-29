@@ -28,3 +28,6 @@ The first group consumer returned zero within its three-second timeout. Explicit
 
 ## Live network extension
 The network profile published 33,170 rows from 33,184 inputs, with 14 rejected. See reports/network.ndjson. Nine Pytest checks passed, including simulated capacity and event-count invariants. Chrome verified increasing counters on the network and at hospital 20, pause and resume, 20 historical site rows, mobile width and navigation. The dashboard simulation runs independently of the Kafka tests.
+
+## Krishna Hospital branch reporting
+The January 2025 synthetic network run processed 284,164 records, publishing 284,150 and quarantining 14. The earlier single-day run remains in reports/network.ndjson for comparison. See reports/krishna.ndjson for the new run. Chrome verified 31 selectable dates, 20 branches, report totals, Bengaluru branch filtering, billing continuity and reset. Run node daily-test.mjs from frontend against the local server. Nine Python tests passed again.
