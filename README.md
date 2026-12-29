@@ -85,6 +85,6 @@ The local PostgreSQL test seeds an operational table from admissions and exercis
 - **Metrics** run `PROM_HOME=/path/to/prometheus GF_HOME=/path/to/grafana bash scripts/monitor-test.sh` with Prometheus 3.3.0 and Grafana 11.6.0 distributions. Test ports are 18000, 19090 and 13000. The script exits after checking a real scrape and dashboard provisioning.
 - **Persistent mart** set DATABASE_URL to a private disposable PostgreSQL database before running warehouse.py. Its refresh truncates only the demo mart tables under arogya. The local postgres_test.py creates and stops its own disposable database. Never point it at production data.
 
-## Results and interview materials
+## Results
 
 The first small run published 3,274 records and quarantined 14. The stream recovered 12 unique events and accepted two more. See [test evidence](TEST_RESULTS.md), [timings](BENCHMARK_RESULTS.md), [status](PROJECT_STATUS.md), [interview walkthrough](INTERVIEW.md), [150 questions](QUESTIONS.md) and [technical guides](docs/). Actual desktop and [mobile](reports/mobile.png) screenshots were captured from the local API. No cloud deployment or GitHub upload was performed.
